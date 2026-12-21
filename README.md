@@ -1,12 +1,31 @@
 # Qintel QWatch
 
-Publisher: Qintel, LLC \
-Connector Version: 1.0.1 \
-Product Vendor: Qintel \
-Product Name: Qintel QWatch \
+Publisher: Qintel, LLC <br>
+Connector Version: 1.0.1 <br>
+Product Vendor: Qintel <br>
+Product Name: Qintel QWatch <br>
 Minimum Product Version: 5.0.0
 
 This app retrieves exposed credential alerts from Qintel's QWatch platform
+
+The supported product version pattern is `.*`.
+
+QWatch collects exposed credentials from sources such as dump sites and malware
+command-and-control infrastructure. Search by email or domain. Search results
+include the credential, exposure source, the credential's first-seen timestamp,
+and the exposure's load timestamp, returned as `last_seen`.
+Enable `qwatch_fetch_password` to include plaintext passwords in search results.
+Polling creates artifacts with the exposed credential, source, and timestamps.
+If QWatch returns a plaintext password, polling retains it in the artifact's raw
+exposure data even when `qwatch_fetch_password` is disabled.
+
+The default API endpoint is `https://api.qwatch.qintel.com` on TCP port 443.
+When no proxy is configured, requests can fail with `no host given` before
+connecting. This can affect the default endpoint and custom URLs set in `remote`.
+
+See [Qintel's integration documentation](https://docs.qintel.com/integrations/overview)
+for more information. Contact Qintel sales at contactus@qintel.com or support at
+integrations-support@qintel.com.
 
 ### Configuration variables
 
@@ -22,15 +41,15 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration \
-[on poll](#action-on-poll) - Generate events and artifacts from QWatch alerts \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity using supplied configuration <br>
+[on poll](#action-on-poll) - Generate events and artifacts from QWatch alerts <br>
 [search qwatch exposures](#action-search-qwatch-exposures) - Queries QWatch for credential exposures
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity using supplied configuration
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -45,7 +64,7 @@ No Output
 
 Generate events and artifacts from QWatch alerts
 
-Type: **ingest** \
+Type: **ingest** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -65,7 +84,7 @@ No Output
 
 Queries QWatch for credential exposures
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -97,7 +116,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
