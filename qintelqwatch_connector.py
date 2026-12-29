@@ -105,7 +105,9 @@ class QWatchConnector(BaseConnector):
         # initial poll - start time
         if not start_time:
             if not (1 <= self.qwatch_initial_window <= 90):
-                raise Exception("Config Error: QWatch Initial Ingestion Window parameter must be between 1 and 90")
+                raise Exception(
+                    "Config Error: QWatch Initial Ingestion Window parameter must be between 1 and 90"
+                )
 
             start_time = datetime.utcnow() - timedelta(days=self.qwatch_initial_window)
             start_time = int(start_time.timestamp())
@@ -121,7 +123,12 @@ class QWatchConnector(BaseConnector):
     def _make_qwatch_params(self, param):
         start_time, end_time = self._make_qwatch_times(param)
 
-        req_params = {"date[start]": start_time, "date[end]": end_time, "meta[total]": True, "stats": True}
+        req_params = {
+            "date[start]": start_time,
+            "date[end]": end_time,
+            "meta[total]": True,
+            "stats": True,
+        }
 
         if param.get("artifact_count"):
             limit = int(param["artifact_count"])
@@ -194,7 +201,11 @@ class QWatchConnector(BaseConnector):
         if total_creds == 0:
             return
 
-        container = {"name": "Qintel QWatch Alert", "description": f"{total_creds} exposed credentials", "artifacts": []}
+        container = {
+            "name": "Qintel QWatch Alert",
+            "description": f"{total_creds} exposed credentials",
+            "artifacts": [],
+        }
 
         loaded_ts = []
 
@@ -248,7 +259,9 @@ class QWatchConnector(BaseConnector):
             search_type = "domain"
 
         if not search_type:
-            return action_result.set_status(phantom.APP_ERROR, "Please provide either 'email' or 'domain' parameter")
+            return action_result.set_status(
+                phantom.APP_ERROR, "Please provide either 'email' or 'domain' parameter"
+            )
 
         search_term = param.get(search_type)
 
@@ -266,7 +279,9 @@ class QWatchConnector(BaseConnector):
                 return_data = self._process_qwatch_exposure(r)
                 action_result.add_data(return_data)
         except Exception as e:
-            return action_result.set_status(phantom.APP_ERROR, f"Error occurred while processing the response from server {e!s}")
+            return action_result.set_status(
+                phantom.APP_ERROR, f"Error occurred while processing the response from server {e!s}"
+            )
 
         summary = action_result.update_summary({})
         summary["exposure_count"] = len(exposures)
@@ -326,7 +341,9 @@ class QWatchConnector(BaseConnector):
             self._proxies["https"] = env_vars["HTTPS_PROXY"]["value"]
         elif "HTTPS_PROXY" in os.environ:
             self._proxies["https"] = os.environ.get("HTTPS_PROXY")
-        ret_val, self.qwatch_initial_window = self._validate_integer(config.get("qwatch_initial_window", 6), "qwatch_initial_window")
+        ret_val, self.qwatch_initial_window = self._validate_integer(
+            config.get("qwatch_initial_window", 6), "qwatch_initial_window"
+        )
         if phantom.is_fail(ret_val):
             return self.get_status()
 
