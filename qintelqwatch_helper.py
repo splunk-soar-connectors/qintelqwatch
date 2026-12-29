@@ -23,7 +23,6 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-
 VERSION = "1.0.1"
 USER_AGENT = "integrations-helper"
 MAX_RETRY_ATTEMPTS = 5
