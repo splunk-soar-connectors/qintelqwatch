@@ -24,7 +24,7 @@ import phantom.app as phantom
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from qintelqwatch_consts import *
+import qintelqwatch_consts as consts
 from qintelqwatch_helper import search_qwatch
 
 
@@ -51,14 +51,20 @@ class QWatchConnector(BaseConnector):
         if parameter is not None:
             try:
                 if not float(parameter).is_integer():
-                    return self.set_status(phantom.APP_ERROR, VALID_INT_MSG.format(param=key)), None
+                    return self.set_status(
+                        phantom.APP_ERROR, consts.VALID_INT_MSG.format(param=key)
+                    ), None
 
                 parameter = int(parameter)
             except:
-                return self.set_status(phantom.APP_ERROR, VALID_INT_MSG.format(param=key)), None
+                return self.set_status(
+                    phantom.APP_ERROR, consts.VALID_INT_MSG.format(param=key)
+                ), None
 
             if parameter < 0:
-                return self.set_status(phantom.APP_ERROR, NON_NEG_INT_MSG.format(param=key)), None
+                return self.set_status(
+                    phantom.APP_ERROR, consts.NON_NEG_INT_MSG.format(param=key)
+                ), None
 
         return phantom.APP_SUCCESS, parameter
 
@@ -327,7 +333,7 @@ class QWatchConnector(BaseConnector):
         if not isinstance(self._state, dict):
             self.debug_print("Resetting the state file with the default format")
             self._state = {"app_version": self.get_app_json().get("app_version")}
-            return self.set_status(phantom.APP_ERROR, QINTELQWATCH_STATE_FILE_CORRUPT_ERR)
+            return self.set_status(phantom.APP_ERROR, consts.QINTELQWATCH_STATE_FILE_CORRUPT_ERR)
 
         config = self.get_config()
         self._proxies = {}
@@ -353,7 +359,7 @@ class QWatchConnector(BaseConnector):
             "remote": config.get("remote"),
             "client_id": config["client_id"],
             "client_secret": config["client_secret"],
-            "user_agent": USER_AGENT,
+            "user_agent": consts.USER_AGENT,
             "logger": self.debug_print,
             "proxies": self._proxies,
         }
