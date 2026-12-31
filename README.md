@@ -4,7 +4,7 @@ Publisher: Qintel, LLC <br>
 Connector Version: 1.0.1 <br>
 Product Vendor: Qintel <br>
 Product Name: Qintel QWatch <br>
-Minimum Product Version: 5.0.0
+Minimum Product Version: 7.0.0
 
 This app retrieves exposed credential alerts from Qintel's QWatch platform
 

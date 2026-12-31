@@ -14,9 +14,12 @@
     "utctime_updated": "2021-12-29T08:03:35.000000Z",
     "package_name": "phantom_qintelqwatch",
     "main_module": "qintelqwatch_connector.py",
-    "min_phantom_version": "5.0.0",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
+    "pip313_dependencies": {
+        "wheel": []
+    },
     "fips_compliant": true,
     "configuration": {
         "client_id": {
