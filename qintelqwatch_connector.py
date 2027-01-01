@@ -56,7 +56,7 @@ class QWatchConnector(BaseConnector):
                     ), None
 
                 parameter = int(parameter)
-            except:
+            except BaseException:
                 return self.set_status(
                     phantom.APP_ERROR, consts.VALID_INT_MSG.format(param=key)
                 ), None
