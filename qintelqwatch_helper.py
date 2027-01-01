@@ -1,4 +1,4 @@
-# File: qintelqwatch_helper.py
+# This source file is qintelqwatch_helper.py.
 #
 # Copyright (c) 2009-2025 Qintel, LLC
 #

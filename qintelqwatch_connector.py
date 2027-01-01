@@ -1,4 +1,4 @@
-# File: qintelqwatch_connector.py
+# This source file is qintelqwatch_connector.py.
 #
 # Copyright (c) 2009-2025 Qintel, LLC
 #
